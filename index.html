@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>عباس مصطفى نزار • سجل الدرجات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+            min-height: 100vh;
+            padding: 16px 12px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* ===== البطاقة الشخصية ===== */
+        .profile-card {
+            background: white;
+            border-radius: 28px;
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef3f8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .student-info h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #1f2e41, #2a405b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.3px;
+        }
+
+        .student-info .subtitle {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .student-info .subtitle span {
+            background: #edf3fa;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #2c4a6e;
+            font-weight: 500;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .print-btn {
+            background: #1d3a5c;
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(25, 60, 100, 0.3);
+            border: 1px solid #32648b;
+        }
+
+        .print-btn:hover {
+            background: #244c72;
+            transform: scale(1.02);
+        }
+
+        .print-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ===== الجدول ===== */
+        .table-wrapper {
+            background: white;
+            border-radius: 28px;
+            padding: 2px;
+            box-shadow: 0 12px 30px -8px rgba(30, 50, 80, 0.12);
+            border: 1px solid #e9ecf0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 18px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;  /* للتمرير على الشاشات الصغيرة جداً */
+        }
+
+        th {
+            background: #f9fcff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #2f4b74;
+            padding: 16px 4px;
+            white-space: nowrap;
+            border-bottom: 2px solid #dae2ec;
+        }
+
+        th:first-child {
+            padding-right: 16px;
+        }
+        th:last-child {
+            padding-left: 16px;
+        }
+
+        td {
+            padding: 14px 4px;
+            border-bottom: 1px solid #ecf2f9;
+            color: #1b2d44;
+            font-weight: 500;
+        }
+
+        .subject-cell {
+            font-weight: 700;
+            color: #1d3d62;
+            background: white;
+            padding-right: 16px;
+            font-size: 0.95rem;
+        }
+
+        /* تنسيق حقول الإدخال */
+        .grade-input {
+            width: 65px;
+            height: 44px;
+            border: 2px solid #e1eaf2;
+            border-radius: 18px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #173e60;
+            background: white;
+            transition: all 0.15s;
+            outline: none;
+            padding: 0 2px;
+        }
+
+        .grade-input:focus {
+            border-color: #87b0d0;
+            box-shadow: 0 0 0 3px rgba(120, 170, 220, 0.15);
+        }
+
+        .grade-input::placeholder {
+            color: #b8cbdf;
+            font-size: 0.7rem;
+        }
+
+        /* نتائج على شكل شيبس */
+        .result-chip {
+            background: #e9f2fc;
+            border-radius: 40px;
+            padding: 8px 2px;
+            width: 65px;
+            margin: 0 auto;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #16456b;
+            box-shadow: inset 0 1px 3px white, 0 3px 8px #d7e3f0;
+            border: 1px solid #ffffff;
+            text-align: center;
+        }
+
+        .result-chip.annual {
+            background: #ddeeff;
+            color: #0e3f61;
+            border: 1px solid #b7d3f0;
+            font-weight: 800;
+        }
+
+        /* ===== الفوتر والشرح ===== */
+        .legend-box {
+            background: white;
+            border-radius: 40px;
+            padding: 20px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px 25px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #e3eaf2;
+            margin-bottom: 12px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 30px;
+            background: #eaf1fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: #1a4a78;
+            box-shadow: inset 0 1px 4px white, 0 3px 8px #d1e0ef;
+        }
+
+        .legend-dot.annual {
+            background: #d3e7ff;
+        }
+
+        .legend-text {
+            font-weight: 500;
+            color: #28527a;
+            font-size: 0.95rem;
+        }
+
+        /* ===== قسم الطباعة ===== */
+        @media print {
+            body {
+                background: white;
+                padding: 0.5cm;
+            }
+            .print-btn, .legend-box .update-note, .action-buttons {
+                display: none !important;
+            }
+            .profile-card {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .table-wrapper {
+                box-shadow: none;
+                border: 1px solid #aaa;
+            }
+            .grade-input {
+                border: 1px solid #333;
+                background: transparent;
+                box-shadow: none;
+            }
+            .result-chip {
+                background: #f0f0f0;
+                box-shadow: none;
+                border: 1px solid #888;
+            }
+            h1 {
+            -webkit-text-fill-color: #1f2e41;
+            background: none;
+            color: #1f2e41;
+            }
+        }
+
+        /* تحسينات للأيفون */
+        @media (max-width: 480px) {
+            .profile-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .student-info h1 {
+                font-size: 1.6rem;
+            }
+            .print-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .grade-input {
+                width: 55px;
+                height: 42px;
+                font-size: 0.85rem;
+            }
+            .result-chip {
+                width: 55px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- البطاقة العلوية مع اسمك وزر الطباعة -->
+    <div class="profile-card">
+        <div class="student-info">
+            <h1>عباس مصطفى نزار</h1>
+            <div class="subtitle">
+                <span>السادس العلمي</span>
+                <span>إعدادية الرافدين</span>
+            </div>
+        </div>
+        <div class="action-buttons">
+            <button class="print-btn" onclick="window.print()">
+                🖨️ طباعة الدرجات
+            </button>
+        </div>
+    </div>
+
+    <!-- الجدول الأساسي -->
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>المادة</th>
+                    <th>شهر①</th>
+                    <th>شهر②</th>
+                    <th>السعي①</th>
+                    <th>نصف السنة</th>
+                    <th>شهر① (٢)</th>
+                    <th>شهر② (٢)</th>
+                    <th>السعي②</th>
+                    <th>السنوي</th>
+                </tr>
+            </thead>
+            <tbody id="gradesBody"></tbody>
+        </table>
+    </div>
+
+    <!-- شرح مبسط للحسابات -->
+    <div class="legend-box">
+        <div class="legend-item">
+            <div class="legend-dot">①</div>
+            <div class="legend-text">(شهر① + شهر②) ÷ 2</div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot">②</div>
+            <div class="legend-text">(شهر①(٢) + شهر②(٢)) ÷ 2</div>
+        </div>
+        <div class="legend-item">
+            <div class="legend-dot annual">📊</div>
+            <div class="legend-text">(سعي① + سعي② + نصف السنة) ÷ 3</div>
+        </div>
+        <div style="color:#6183a3; font-size:0.9rem;">👆 اكتب الدرجات .. النتائج فورية</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // المواد الدراسية
+        const subjects = [
+            "الرياضيات",
+            "الكيمياء",
+            "الفيزياء",
+            "الأحياء",
+            "اللغة العربية",
+            "اللغة الإنجليزية",
+            "التربية الإسلامية"
+        ];
+
+        const tbody = document.getElementById('gradesBody');
+
+        function createRow(subject) {
+            const row = document.createElement('tr');
+
+            // عمود المادة
+            const tdSubject = document.createElement('td');
+            tdSubject.className = 'subject-cell';
+            tdSubject.textContent = subject;
+            row.appendChild(tdSubject);
+
+            // إنشاء 8 أعمدة للإدخال/العرض
+            const cols = [];
+            for (let i = 0; i < 8; i++) {
+                const td = document.createElement('td');
+                cols.push(td);
+                row.appendChild(td);
+            }
+
+            // [0] شهر أول (1)
+            const inputM1_1 = document.createElement('input');
+            inputM1_1.type = 'number';
+            inputM1_1.step = '0.1';
+            inputM1_1.min = '0';
+            inputM1_1.max = '100';
+            inputM1_1.placeholder = '٠-١٠٠';
+            inputM1_1.className = 'grade-input';
+            cols[0].appendChild(inputM1_1);
+
+            // [1] شهر ثاني (1)
+            const inputM2_1 = document.createElement('input');
+            inputM2_1.type = 'number';
+            inputM2_1.step = '0.1';
+            inputM2_1.min = '0';
+            inputM2_1.max = '100';
+            inputM2_1.placeholder = '٠-١٠٠';
+            inputM2_1.className = 'grade-input';
+            cols[1].appendChild(inputM2_1);
+
+            // [2] نتيجة السعي الأول
+            const resSaey1 = document.createElement('div');
+            resSaey1.className = 'result-chip';
+            resSaey1.textContent = '—';
+            cols[2].appendChild(resSaey1);
+
+            // [3] نصف السنة
+            const inputMid = document.createElement('input');
+            inputMid.type = 'number';
+            inputMid.step = '0.1';
+            inputMid.min = '0';
+            inputMid.max = '100';
+            inputMid.placeholder = '٠-١٠٠';
+            inputMid.className = 'grade-input';
+            cols[3].appendChild(inputMid);
+
+            // [4] شهر أول (2)
+            const inputM1_2 = document.createElement('input');
+            inputM1_2.type = 'number';
+            inputM1_2.step = '0.1';
+            inputM1_2.min = '0';
+            inputM1_2.max = '100';
+            inputM1_2.placeholder = '٠-١٠٠';
+            inputM1_2.className = 'grade-input';
+            cols[4].appendChild(inputM1_2);
+
+            // [5] شهر ثاني (2)
+            const inputM2_2 = document.createElement('input');
+            inputM2_2.type = 'number';
+            inputM2_2.step = '0.1';
+            inputM2_2.min = '0';
+            inputM2_2.max = '100';
+            inputM2_2.placeholder = '٠-١٠٠';
+            inputM2_2.className = 'grade-input';
+            cols[5].appendChild(inputM2_2);
+
+            // [6] نتيجة السعي الثاني
+            const resSaey2 = document.createElement('div');
+            resSaey2.className = 'result-chip';
+            resSaey2.textContent = '—';
+            cols[6].appendChild(resSaey2);
+
+            // [7] نتيجة السعي السنوي
+            const resAnnual = document.createElement('div');
+            resAnnual.className = 'result-chip annual';
+            resAnnual.textContent = '—';
+            cols[7].appendChild(resAnnual);
+
+            // دالة التحديث
+            function updateAll() {
+                const a = parseFloat(inputM1_1.value) || 0;
+                const b = parseFloat(inputM2_1.value) || 0;
+                const mid = parseFloat(inputMid.value) || 0;
+                const c = parseFloat(inputM1_2.value) || 0;
+                const d = parseFloat(inputM2_2.value) || 0;
+
+                const saey1 = (a + b) / 2;
+                resSaey1.textContent = Number.isInteger(saey1) ? saey1 : saey1.toFixed(2);
+
+                const saey2 = (c + d) / 2;
+                resSaey2.textContent = Number.isInteger(saey2) ? saey2 : saey2.toFixed(2);
+
+                const annual = (saey1 + saey2 + mid) / 3;
+                resAnnual.textContent = Number.isInteger(annual) ? annual : annual.toFixed(2);
+            }
+
+            // إضافة حدث لكل المدخلات
+            [inputM1_1, inputM2_1, inputMid, inputM1_2, inputM2_2].forEach(inp => {
+                inp.addEventListener('input', updateAll);
+            });
+
+            // تحديث أولي
+            updateAll();
+
+            return row;
+        }
+
+        // إنشاء صف لكل مادة
+        subjects.forEach(s => tbody.appendChild(createRow(s)));
+    })();
+</script>
+</body>
+</html>
