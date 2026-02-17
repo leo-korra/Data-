@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>عباس مصطفى نزار • سجل الدرجات</title>
+    <title>عباس مصطفى نزار • حاسبة الدرجات الشاملة</title>
     <style>
         * {
             margin: 0;
@@ -13,70 +13,96 @@
         }
 
         body {
-            background: #f5f7fa;
+            background: #f0f7ff;
             min-height: 100vh;
-            padding: 16px 12px;
+            padding: 20px 16px;
             display: flex;
             justify-content: center;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1400px;
             width: 100%;
         }
 
-        /* ===== البطاقة الشخصية ===== */
+        /* البطاقة الشخصية */
         .profile-card {
-            background: white;
-            border-radius: 28px;
-            padding: 20px 22px;
-            margin-bottom: 18px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
-            border: 1px solid #eef3f8;
+            background: linear-gradient(145deg, #ffffff, #f8fcff);
+            border-radius: 48px;
+            padding: 28px 35px;
+            margin-bottom: 25px;
+            box-shadow: 0 20px 35px rgba(0, 30, 60, 0.1);
+            border: 1px solid #ffffff80;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 20px;
+            backdrop-filter: blur(10px);
         }
 
         .student-info h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(145deg, #1f2e41, #2a405b);
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #0b3b5f, #1d5b8c);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -0.3px;
+            letter-spacing: -0.5px;
         }
 
         .student-info .subtitle {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 6px;
+            gap: 12px;
+            margin-top: 8px;
         }
 
         .student-info .subtitle span {
-            background: #edf3fa;
-            padding: 5px 14px;
-            border-radius: 40px;
-            font-size: 0.9rem;
-            color: #2c4a6e;
-            font-weight: 500;
+            background: #e2efff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            color: #1c5783;
+            font-weight: 600;
+            border: 1px solid #ffffff;
+        }
+
+        .stats-summary {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-badge {
+            background: white;
+            border-radius: 50px;
+            padding: 12px 28px;
+            box-shadow: 0 8px 18px rgba(0,40,80,0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stat-badge .label {
+            color: #3b688b;
+            font-weight: 600;
+        }
+
+        .stat-badge .value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #1c4f79;
         }
 
         .action-buttons {
             display: flex;
             gap: 12px;
-            flex-wrap: wrap;
         }
 
-        .print-btn {
-            background: #1d3a5c;
+        .btn {
             border: none;
-            color: white;
-            padding: 12px 28px;
+            padding: 14px 30px;
             border-radius: 50px;
             font-size: 1rem;
             font-weight: 600;
@@ -85,407 +111,745 @@
             gap: 8px;
             cursor: pointer;
             transition: 0.2s;
-            box-shadow: 0 6px 14px rgba(25, 60, 100, 0.3);
-            border: 1px solid #32648b;
         }
 
-        .print-btn:hover {
-            background: #244c72;
+        .btn-primary {
+            background: #1d4e79;
+            color: white;
+            box-shadow: 0 10px 20px rgba(25, 80, 130, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #1d4e79;
+            border: 2px solid #c1dbf5;
+        }
+
+        .btn:hover {
             transform: scale(1.02);
         }
 
-        .print-btn:active {
+        .btn:active {
             transform: scale(0.98);
         }
 
-        /* ===== الجدول ===== */
-        .table-wrapper {
+        /* التبويبات */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
             background: white;
-            border-radius: 28px;
-            padding: 2px;
-            box-shadow: 0 12px 30px -8px rgba(30, 50, 80, 0.12);
-            border: 1px solid #e9ecf0;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-bottom: 18px;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #38658b;
+            cursor: pointer;
+            border: 1px solid #d3e4f5;
+            transition: 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+        }
+
+        .tab.active {
+            background: #1d4e79;
+            color: white;
+            border-color: #1d4e79;
+            box-shadow: 0 10px 20px rgba(25, 80, 130, 0.2);
+        }
+
+        /* الجدولين */
+        .tables-container {
+            display: none;
+        }
+
+        .tables-container.active {
+            display: block;
+        }
+
+        .tables-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .table-wrapper {
+            flex: 1 1 500px;
+            background: white;
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 15px 30px rgba(20, 50, 80, 0.06);
+            border: 1px solid #e1ebf5;
+        }
+
+        .table-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-right: 15px;
+            color: #1d4e79;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .table-title span {
+            background: #ddebff;
+            width: 45px;
+            height: 45px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 900px;  /* للتمرير على الشاشات الصغيرة جداً */
+            min-width: 450px;
         }
 
         th {
-            background: #f9fcff;
+            background: #f5faff;
             font-weight: 600;
-            font-size: 0.85rem;
-            color: #2f4b74;
-            padding: 16px 4px;
-            white-space: nowrap;
-            border-bottom: 2px solid #dae2ec;
-        }
-
-        th:first-child {
-            padding-right: 16px;
-        }
-        th:last-child {
-            padding-left: 16px;
+            font-size: 0.9rem;
+            color: #1d5380;
+            padding: 15px 5px;
+            border-bottom: 2px solid #d0e2f5;
         }
 
         td {
-            padding: 14px 4px;
-            border-bottom: 1px solid #ecf2f9;
-            color: #1b2d44;
-            font-weight: 500;
+            padding: 12px 5px;
+            border-bottom: 1px solid #e6f0fc;
+            text-align: center;
         }
 
         .subject-cell {
             font-weight: 700;
-            color: #1d3d62;
+            color: #154163;
             background: white;
-            padding-right: 16px;
+            text-align: right;
+            padding-right: 15px;
             font-size: 0.95rem;
         }
 
-        /* تنسيق حقول الإدخال */
         .grade-input {
-            width: 65px;
-            height: 44px;
-            border: 2px solid #e1eaf2;
-            border-radius: 18px;
+            width: 60px;
+            height: 46px;
+            border: 2px solid #d6e6ff;
+            border-radius: 25px;
             text-align: center;
-            font-size: 0.95rem;
+            font-size: 1rem;
             font-weight: 600;
-            color: #173e60;
+            color: #154163;
             background: white;
-            transition: all 0.15s;
             outline: none;
-            padding: 0 2px;
         }
 
         .grade-input:focus {
-            border-color: #87b0d0;
-            box-shadow: 0 0 0 3px rgba(120, 170, 220, 0.15);
+            border-color: #6f9fd3;
+            box-shadow: 0 0 0 4px rgba(100, 160, 230, 0.15);
         }
 
-        .grade-input::placeholder {
-            color: #b8cbdf;
-            font-size: 0.7rem;
-        }
-
-        /* نتائج على شكل شيبس */
-        .result-chip {
-            background: #e9f2fc;
-            border-radius: 40px;
-            padding: 8px 2px;
-            width: 65px;
-            margin: 0 auto;
+        .result-box {
+            background: #e5f1ff;
+            border-radius: 30px;
+            padding: 10px 5px;
             font-weight: 700;
             font-size: 1rem;
-            color: #16456b;
-            box-shadow: inset 0 1px 3px white, 0 3px 8px #d7e3f0;
+            color: #124d7a;
+            width: 60px;
+            margin: 0 auto;
+        }
+
+        .result-box.annual {
+            background: #d3e9ff;
+            color: #0a3f68;
+        }
+
+        /* قسم التحليل الذكي */
+        .analysis-section {
+            background: white;
+            border-radius: 48px;
+            padding: 30px;
+            margin: 30px 0 20px;
+            box-shadow: 0 20px 35px rgba(20, 50, 80, 0.08);
             border: 1px solid #ffffff;
+        }
+
+        .analysis-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .analysis-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0e3a5a;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .analysis-title span {
+            background: #fff2d5;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            color: #946d1e;
+        }
+
+        .overall-status {
+            background: #ecf9f0;
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .material-card {
+            background: #f9fdff;
+            border-radius: 35px;
+            padding: 22px;
+            border: 1px solid #d9ebff;
+            transition: 0.2s;
+        }
+
+        .material-card.passing {
+            background: linear-gradient(145deg, #f2fff6, #ffffff);
+            border-color: #b8e0c4;
+        }
+
+        .material-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .material-name {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #154872;
+        }
+
+        .material-status {
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-pass {
+            background: #c1f0cf;
+            color: #0d6432;
+        }
+
+        .status-fail {
+            background: #ffe1de;
+            color: #a13b2e;
+        }
+
+        .progress-container {
+            margin: 15px 0;
+        }
+
+        .progress-bar {
+            height: 14px;
+            background: #e2ecf9;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4a90e2, #7cb3ff);
+            border-radius: 20px;
+            transition: width 0.3s;
+        }
+
+        .material-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 15px 0;
+            padding: 15px 0;
+            border-top: 1px dashed #c5daf5;
+            border-bottom: 1px dashed #c5daf5;
+        }
+
+        .detail-item {
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .detail-label {
+            font-size: 0.8rem;
+            color: #5e7f9f;
+            margin-bottom: 4px;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #1b5582;
+        }
+
+        .recommendation {
+            background: #fff7e5;
+            border-radius: 30px;
+            padding: 15px 18px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            border: 1px solid #ffe6ae;
+        }
+
+        .recommendation.high {
+            background: #fee9e7;
+            border-color: #ffb3aa;
+        }
+
+        .recommendation.success {
+            background: #e2f7e9;
+            border-color: #aae0bb;
+        }
+
+        /* مؤشرات عامة */
+        .summary-cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .summary-card {
+            flex: 1;
+            min-width: 200px;
+            background: #f4fbff;
+            border-radius: 35px;
+            padding: 22px;
             text-align: center;
         }
 
-        .result-chip.annual {
-            background: #ddeeff;
-            color: #0e3f61;
-            border: 1px solid #b7d3f0;
+        .summary-card .number {
+            font-size: 2.8rem;
             font-weight: 800;
+            color: #1d4e79;
+            line-height: 1;
         }
 
-        /* ===== الفوتر والشرح ===== */
-        .legend-box {
-            background: white;
-            border-radius: 40px;
-            padding: 20px 18px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 20px 25px;
-            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
-            border: 1px solid #e3eaf2;
-            margin-bottom: 12px;
+        .summary-card .label {
+            color: #527a9f;
+            margin-top: 8px;
         }
 
-        .legend-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
+        .save-status {
+            text-align: left;
+            margin-top: 15px;
+            color: #4277a3;
         }
 
-        .legend-dot {
-            width: 36px;
-            height: 36px;
-            border-radius: 30px;
-            background: #eaf1fa;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            color: #1a4a78;
-            box-shadow: inset 0 1px 4px white, 0 3px 8px #d1e0ef;
-        }
-
-        .legend-dot.annual {
-            background: #d3e7ff;
-        }
-
-        .legend-text {
-            font-weight: 500;
-            color: #28527a;
-            font-size: 0.95rem;
-        }
-
-        /* ===== قسم الطباعة ===== */
         @media print {
-            body {
-                background: white;
-                padding: 0.5cm;
-            }
-            .print-btn, .legend-box .update-note, .action-buttons {
+            .btn, .tabs, .save-status, .action-buttons {
                 display: none !important;
             }
-            .profile-card {
-                box-shadow: none;
-                border: 1px solid #ccc;
-            }
-            .table-wrapper {
-                box-shadow: none;
-                border: 1px solid #aaa;
-            }
-            .grade-input {
-                border: 1px solid #333;
-                background: transparent;
-                box-shadow: none;
-            }
-            .result-chip {
-                background: #f0f0f0;
-                box-shadow: none;
-                border: 1px solid #888;
-            }
-            h1 {
-            -webkit-text-fill-color: #1f2e41;
-            background: none;
-            color: #1f2e41;
-            }
-        }
-
-        /* تحسينات للأيفون */
-        @media (max-width: 480px) {
-            .profile-card {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .student-info h1 {
-                font-size: 1.6rem;
-            }
-            .print-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .grade-input {
-                width: 55px;
-                height: 42px;
-                font-size: 0.85rem;
-            }
-            .result-chip {
-                width: 55px;
-                font-size: 0.85rem;
-            }
+            body { background: white; }
+            .table-wrapper { box-shadow: none; border: 1px solid #999; }
+            .grade-input { border: 1px solid #333; }
         }
     </style>
 </head>
 <body>
 <div class="container">
-    <!-- البطاقة العلوية مع اسمك وزر الطباعة -->
+    <!-- البطاقة الشخصية مع إحصائيات سريعة -->
     <div class="profile-card">
         <div class="student-info">
             <h1>عباس مصطفى نزار</h1>
             <div class="subtitle">
                 <span>السادس العلمي</span>
                 <span>إعدادية الرافدين</span>
+                <span>الفرع: العلمي</span>
+            </div>
+        </div>
+        <div class="stats-summary">
+            <div class="stat-badge">
+                <span class="label">المواد الناجحة</span>
+                <span class="value" id="successCount">0</span>
+            </div>
+            <div class="stat-badge">
+                <span class="label">المعدل العام</span>
+                <span class="value" id="overallAvg">0</span>
             </div>
         </div>
         <div class="action-buttons">
-            <button class="print-btn" onclick="window.print()">
-                🖨️ طباعة الدرجات
-            </button>
+            <button class="btn btn-secondary" onclick="resetAllData()">🔄 مسح</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة</button>
         </div>
     </div>
 
-    <!-- الجدول الأساسي -->
-    <div class="table-wrapper">
-        <table>
-            <thead>
-                <tr>
-                    <th>المادة</th>
-                    <th>شهر①</th>
-                    <th>شهر②</th>
-                    <th>السعي①</th>
-                    <th>نصف السنة</th>
-                    <th>شهر① (٢)</th>
-                    <th>شهر② (٢)</th>
-                    <th>السعي②</th>
-                    <th>السنوي</th>
-                </tr>
-            </thead>
-            <tbody id="gradesBody"></tbody>
-        </table>
+    <!-- تبويبات للتنقل السريع -->
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('tables')">📊 الجداول الدراسية</div>
+        <div class="tab" onclick="switchTab('analysis')">📈 التحليل والتوصيات</div>
     </div>
 
-    <!-- شرح مبسط للحسابات -->
-    <div class="legend-box">
-        <div class="legend-item">
-            <div class="legend-dot">①</div>
-            <div class="legend-text">(شهر① + شهر②) ÷ 2</div>
+    <!-- قسم الجداول -->
+    <div id="tablesSection" class="tables-container active">
+        <div class="tables-row">
+            <!-- الكورس الأول -->
+            <div class="table-wrapper">
+                <div class="table-title"><span>📘</span> الكورس الأول</div>
+                <table>
+                    <thead><tr><th>المادة</th><th>شهر1</th><th>شهر2</th><th>سعي1</th><th>نصف السنة</th></tr></thead>
+                    <tbody id="tbody1"></tbody>
+                </table>
+            </div>
+            <!-- الكورس الثاني -->
+            <div class="table-wrapper">
+                <div class="table-title"><span>📗</span> الكورس الثاني</div>
+                <table>
+                    <thead><tr><th>المادة</th><th>شهر1</th><th>شهر2</th><th>سعي2</th><th>السنوي</th></tr></thead>
+                    <tbody id="tbody2"></tbody>
+                </table>
+            </div>
         </div>
-        <div class="legend-item">
-            <div class="legend-dot">②</div>
-            <div class="legend-text">(شهر①(٢) + شهر②(٢)) ÷ 2</div>
-        </div>
-        <div class="legend-item">
-            <div class="legend-dot annual">📊</div>
-            <div class="legend-text">(سعي① + سعي② + نصف السنة) ÷ 3</div>
-        </div>
-        <div style="color:#6183a3; font-size:0.9rem;">👆 اكتب الدرجات .. النتائج فورية</div>
     </div>
+
+    <!-- قسم التحليل والتوصيات -->
+    <div id="analysisSection" class="tables-container">
+        <div class="analysis-section">
+            <div class="analysis-header">
+                <div class="analysis-title">
+                    🧠 تحليل الأداء
+                    <span>النجاح = 50 فأكثر</span>
+                </div>
+                <div class="overall-status" id="overallStatus">تقييم عام</div>
+            </div>
+
+            <div id="materialsGrid" class="materials-grid"></div>
+
+            <!-- بطاقات إحصائية -->
+            <div class="summary-cards">
+                <div class="summary-card">
+                    <div class="number" id="excellentCount">0</div>
+                    <div class="label">مواد متميزة (80+)</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="goodCount">0</div>
+                    <div class="label">مواد جيدة (65-79)</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="weakCount">0</div>
+                    <div class="label">مواد ضعيفة (أقل من 50)</div>
+                </div>
+                <div class="summary-card">
+                    <div class="number" id="needEffort">0</div>
+                    <div class="label">مواد تحتاج متابعة</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-status" id="saveStatus">✓ يتم الحفظ تلقائياً</div>
 </div>
 
 <script>
     (function() {
-        // المواد الدراسية
+        // ✅ جميع المواد الـ 14
         const subjects = [
-            "الرياضيات",
-            "الكيمياء",
-            "الفيزياء",
-            "الأحياء",
+            "التربية الإسلامية",
             "اللغة العربية",
             "اللغة الإنجليزية",
-            "التربية الإسلامية"
+            "الرياضيات",
+            "الفيزياء",
+            "الكيمياء",
+            "الأحياء",
+
         ];
 
-        const tbody = document.getElementById('gradesBody');
-
-        function createRow(subject) {
-            const row = document.createElement('tr');
-
-            // عمود المادة
-            const tdSubject = document.createElement('td');
-            tdSubject.className = 'subject-cell';
-            tdSubject.textContent = subject;
-            row.appendChild(tdSubject);
-
-            // إنشاء 8 أعمدة للإدخال/العرض
-            const cols = [];
-            for (let i = 0; i < 8; i++) {
-                const td = document.createElement('td');
-                cols.push(td);
-                row.appendChild(td);
-            }
-
-            // [0] شهر أول (1)
-            const inputM1_1 = document.createElement('input');
-            inputM1_1.type = 'number';
-            inputM1_1.step = '0.1';
-            inputM1_1.min = '0';
-            inputM1_1.max = '100';
-            inputM1_1.placeholder = '٠-١٠٠';
-            inputM1_1.className = 'grade-input';
-            cols[0].appendChild(inputM1_1);
-
-            // [1] شهر ثاني (1)
-            const inputM2_1 = document.createElement('input');
-            inputM2_1.type = 'number';
-            inputM2_1.step = '0.1';
-            inputM2_1.min = '0';
-            inputM2_1.max = '100';
-            inputM2_1.placeholder = '٠-١٠٠';
-            inputM2_1.className = 'grade-input';
-            cols[1].appendChild(inputM2_1);
-
-            // [2] نتيجة السعي الأول
-            const resSaey1 = document.createElement('div');
-            resSaey1.className = 'result-chip';
-            resSaey1.textContent = '—';
-            cols[2].appendChild(resSaey1);
-
-            // [3] نصف السنة
-            const inputMid = document.createElement('input');
-            inputMid.type = 'number';
-            inputMid.step = '0.1';
-            inputMid.min = '0';
-            inputMid.max = '100';
-            inputMid.placeholder = '٠-١٠٠';
-            inputMid.className = 'grade-input';
-            cols[3].appendChild(inputMid);
-
-            // [4] شهر أول (2)
-            const inputM1_2 = document.createElement('input');
-            inputM1_2.type = 'number';
-            inputM1_2.step = '0.1';
-            inputM1_2.min = '0';
-            inputM1_2.max = '100';
-            inputM1_2.placeholder = '٠-١٠٠';
-            inputM1_2.className = 'grade-input';
-            cols[4].appendChild(inputM1_2);
-
-            // [5] شهر ثاني (2)
-            const inputM2_2 = document.createElement('input');
-            inputM2_2.type = 'number';
-            inputM2_2.step = '0.1';
-            inputM2_2.min = '0';
-            inputM2_2.max = '100';
-            inputM2_2.placeholder = '٠-١٠٠';
-            inputM2_2.className = 'grade-input';
-            cols[5].appendChild(inputM2_2);
-
-            // [6] نتيجة السعي الثاني
-            const resSaey2 = document.createElement('div');
-            resSaey2.className = 'result-chip';
-            resSaey2.textContent = '—';
-            cols[6].appendChild(resSaey2);
-
-            // [7] نتيجة السعي السنوي
-            const resAnnual = document.createElement('div');
-            resAnnual.className = 'result-chip annual';
-            resAnnual.textContent = '—';
-            cols[7].appendChild(resAnnual);
-
-            // دالة التحديث
-            function updateAll() {
-                const a = parseFloat(inputM1_1.value) || 0;
-                const b = parseFloat(inputM2_1.value) || 0;
-                const mid = parseFloat(inputMid.value) || 0;
-                const c = parseFloat(inputM1_2.value) || 0;
-                const d = parseFloat(inputM2_2.value) || 0;
-
-                const saey1 = (a + b) / 2;
-                resSaey1.textContent = Number.isInteger(saey1) ? saey1 : saey1.toFixed(2);
-
-                const saey2 = (c + d) / 2;
-                resSaey2.textContent = Number.isInteger(saey2) ? saey2 : saey2.toFixed(2);
-
-                const annual = (saey1 + saey2 + mid) / 3;
-                resAnnual.textContent = Number.isInteger(annual) ? annual : annual.toFixed(2);
-            }
-
-            // إضافة حدث لكل المدخلات
-            [inputM1_1, inputM2_1, inputMid, inputM1_2, inputM2_2].forEach(inp => {
-                inp.addEventListener('input', updateAll);
-            });
-
-            // تحديث أولي
-            updateAll();
-
-            return row;
+        const STORAGE_KEY = 'abbas_all_subjects';
+        
+        // تحميل البيانات
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            return saved ? JSON.parse(saved) : {};
         }
 
-        // إنشاء صف لكل مادة
-        subjects.forEach(s => tbody.appendChild(createRow(s)));
+        function saveData(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            document.getElementById('saveStatus').textContent = '✓ تم الحفظ';
+            setTimeout(() => {
+                document.getElementById('saveStatus').textContent = '✓ يتم الحفظ تلقائياً';
+            }, 1500);
+        }
+
+        const tbody1 = document.getElementById('tbody1');
+        const tbody2 = document.getElementById('tbody2');
+        const materialsGrid = document.getElementById('materialsGrid');
+        const savedData = loadData();
+
+        const subjectRefs = {};
+
+        // إنشاء صفوف المواد
+        subjects.forEach(subject => {
+            // صف الكورس الأول
+            const row1 = document.createElement('tr');
+            row1.innerHTML = `<td class="subject-cell">${subject}</td>`;
+            for (let i = 0; i < 4; i++) row1.appendChild(document.createElement('td'));
+            tbody1.appendChild(row1);
+
+            const cells1 = row1.cells;
+            
+            // مدخلات الكورس الأول
+            const m1_1 = document.createElement('input');
+            m1_1.type = 'number'; m1_1.step = '0.1'; m1_1.min = '0'; m1_1.max = '100';
+            m1_1.className = 'grade-input'; m1_1.placeholder = '0-100';
+            m1_1.value = savedData[subject]?.m1_1 || '';
+            cells1[1].appendChild(m1_1);
+
+            const m2_1 = document.createElement('input');
+            m2_1.type = 'number'; m2_1.step = '0.1'; m2_1.min = '0'; m2_1.max = '100';
+            m2_1.className = 'grade-input'; m2_1.placeholder = '0-100';
+            m2_1.value = savedData[subject]?.m2_1 || '';
+            cells1[2].appendChild(m2_1);
+
+            const saey1Box = document.createElement('div');
+            saey1Box.className = 'result-box';
+            cells1[3].appendChild(saey1Box);
+
+            const mid = document.createElement('input');
+            mid.type = 'number'; mid.step = '0.1'; mid.min = '0'; mid.max = '100';
+            mid.className = 'grade-input'; mid.placeholder = '0-100';
+            mid.value = savedData[subject]?.mid || '';
+            cells1[4].appendChild(mid);
+
+            // صف الكورس الثاني
+            const row2 = document.createElement('tr');
+            row2.innerHTML = `<td class="subject-cell">${subject}</td>`;
+            for (let i = 0; i < 4; i++) row2.appendChild(document.createElement('td'));
+            tbody2.appendChild(row2);
+
+            const cells2 = row2.cells;
+
+            const m1_2 = document.createElement('input');
+            m1_2.type = 'number'; m1_2.step = '0.1'; m1_2.min = '0'; m1_2.max = '100';
+            m1_2.className = 'grade-input'; m1_2.placeholder = '0-100';
+            m1_2.value = savedData[subject]?.m1_2 || '';
+            cells2[1].appendChild(m1_2);
+
+            const m2_2 = document.createElement('input');
+            m2_2.type = 'number'; m2_2.step = '0.1'; m2_2.min = '0'; m2_2.max = '100';
+            m2_2.className = 'grade-input'; m2_2.placeholder = '0-100';
+            m2_2.value = savedData[subject]?.m2_2 || '';
+            cells2[2].appendChild(m2_2);
+
+            const saey2Box = document.createElement('div');
+            saey2Box.className = 'result-box';
+            cells2[3].appendChild(saey2Box);
+
+            const annualBox = document.createElement('div');
+            annualBox.className = 'result-box annual';
+            cells2[4].appendChild(annualBox);
+
+            // حفظ المراجع
+            subjectRefs[subject] = {
+                m1_1, m2_1, saey1: saey1Box, mid,
+                m1_2, m2_2, saey2: saey2Box, annual: annualBox
+            };
+        });
+
+        // دالة التحديث الشاملة
+        function updateAll() {
+            let totalAvg = 0;
+            let successCount = 0;
+            let excellentCount = 0, goodCount = 0, weakCount = 0, needEffort = 0;
+
+            subjects.forEach(subject => {
+                const ref = subjectRefs[subject];
+                const m1_1 = parseFloat(ref.m1_1.value) || 0;
+                const m2_1 = parseFloat(ref.m2_1.value) || 0;
+                const mid = parseFloat(ref.mid.value) || 0;
+                const m1_2 = parseFloat(ref.m1_2.value) || 0;
+                const m2_2 = parseFloat(ref.m2_2.value) || 0;
+
+                const saey1 = (m1_1 + m2_1) / 2;
+                const saey2 = (m1_2 + m2_2) / 2;
+                const annual = (saey1 + saey2 + mid) / 3;
+
+                ref.saey1.textContent = saey1.toFixed(1);
+                ref.saey2.textContent = saey2.toFixed(1);
+                ref.annual.textContent = annual.toFixed(1);
+
+                totalAvg += annual;
+
+                // إحصائيات
+                if (annual >= 50) successCount++;
+                if (annual >= 80) excellentCount++;
+                else if (annual >= 65) goodCount++;
+                else if (annual < 50 && annual > 0) weakCount++;
+
+                // مواد تحتاج متابعة (بين 45 و 50)
+                if (annual < 50 && annual >= 45) needEffort++;
+
+                // حفظ البيانات
+                const allData = loadData();
+                allData[subject] = { m1_1, m2_1, mid, m1_2, m2_2 };
+                saveData(allData);
+            });
+
+            // تحديث الإحصائيات
+            document.getElementById('successCount').textContent = successCount;
+            document.getElementById('overallAvg').textContent = (totalAvg / subjects.length).toFixed(1);
+            document.getElementById('excellentCount').textContent = excellentCount;
+            document.getElementById('goodCount').textContent = goodCount;
+            document.getElementById('weakCount').textContent = weakCount;
+            document.getElementById('needEffort').textContent = needEffort;
+
+            // تحديث بطاقات التحليل
+            updateAnalysisCards();
+        }
+
+        // تحديث بطاقات التحليل
+        function updateAnalysisCards() {
+            materialsGrid.innerHTML = '';
+
+            subjects.forEach(subject => {
+                const ref = subjectRefs[subject];
+                const m1_1 = parseFloat(ref.m1_1.value) || 0;
+                const m2_1 = parseFloat(ref.m2_1.value) || 0;
+                const mid = parseFloat(ref.mid.value) || 0;
+                const m1_2 = parseFloat(ref.m1_2.value) || 0;
+                const m2_2 = parseFloat(ref.m2_2.value) || 0;
+
+                const saey1 = (m1_1 + m2_1) / 2;
+                const saey2 = (m1_2 + m2_2) / 2;
+                const annual = (saey1 + saey2 + mid) / 3;
+                const isPassing = annual >= 50;
+
+                // حساب المطلوب للنجاح
+                let recommendation = '';
+                let recClass = '';
+
+                if (isPassing) {
+                    const margin = annual - 50;
+                    recommendation = `✅ ناجح بفارق ${margin.toFixed(1)} درجة عن الحد الأدنى. استمر بنفس المستوى.`;
+                    recClass = 'success';
+                } else {
+                    const needed = 50 - annual;
+                    // إذا كانت درجات الكورس الثاني غير مدخلة
+                    if (!m1_2 && !m2_2) {
+                        const requiredSaey2 = 150 - saey1 - mid;
+                        if (requiredSaey2 > 100) {
+                            recommendation = '⚠️ حتى لو حصلت على 100 في كل درجات الكورس الثاني، لن تنجح. راجع المواد مع المدرس.';
+                            recClass = 'high';
+                        } else {
+                            const avgNeeded = requiredSaey2;
+                            recommendation = `📊 تحتاج معدل ${avgNeeded.toFixed(1)} في الكورس الثاني للنجاح. ركز على هذه المادة.`;
+                        }
+                    } else {
+                        recommendation = `⚠️ تحتاج ${needed.toFixed(1)} درجة إضافية. حاول تحسين أدائك.`;
+                        recClass = 'high';
+                    }
+                }
+
+                const percent = Math.min(100, (annual / 100) * 100);
+
+                const card = document.createElement('div');
+                card.className = `material-card ${isPassing ? 'passing' : ''}`;
+                card.innerHTML = `
+                    <div class="material-header">
+                        <div class="material-name">${subject}</div>
+                        <div class="material-status ${isPassing ? 'status-pass' : 'status-fail'}">
+                            ${isPassing ? '✅ ناجح' : '⚠️ غير ناجح'}
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                    <div class="material-details">
+                        <div class="detail-item">
+                            <div class="detail-label">السعي الأول</div>
+                            <div class="detail-value">${saey1.toFixed(1)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">نصف السنة</div>
+                            <div class="detail-value">${mid.toFixed(1)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">السعي الثاني</div>
+                            <div class="detail-value">${saey2.toFixed(1)}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-label">السنوي</div>
+                            <div class="detail-value">${annual.toFixed(1)}</div>
+                        </div>
+                    </div>
+                    <div class="recommendation ${recClass}">
+                        ${recommendation}
+                    </div>
+                `;
+
+                materialsGrid.appendChild(card);
+            });
+
+            // تحديث التقييم العام
+            const overall = parseFloat(document.getElementById('overallAvg').textContent);
+            let status = '';
+            if (overall >= 80) status = '🌟 أداء ممتاز';
+            else if (overall >= 65) status = '📈 أداء جيد';
+            else if (overall >= 50) status = '📊 أداء مقبول';
+            else status = '⚠️ تحتاج تحسين';
+            document.getElementById('overallStatus').textContent = status;
+        }
+
+        // إضافة مستمعي الأحداث لجميع المدخلات
+        subjects.forEach(subject => {
+            const ref = subjectRefs[subject];
+            [ref.m1_1, ref.m2_1, ref.mid, ref.m1_2, ref.m2_2].forEach(inp => {
+                inp.addEventListener('input', updateAll);
+            });
+        });
+
+        // تحديث أولي
+        updateAll();
+
+        // دالة التبديل بين التبويبات
+        window.switchTab = function(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tables-container').forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'tables') {
+                document.querySelector('.tab').classList.add('active');
+                document.getElementById('tablesSection').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('analysisSection').classList.add('active');
+            }
+        };
+
+        // إعادة تعيين
+        window.resetAllData = function() {
+            if (confirm('هل أنت متأكد من مسح جميع الدرجات؟')) {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+        };
     })();
 </script>
 </body>
